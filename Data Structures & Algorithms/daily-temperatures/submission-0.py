@@ -1,14 +1,21 @@
 class Solution:
     def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
-        n = len(temperatures)
-        res = [0]*len(temperatures)
-        for i in range(n-2,-1,-1):
-            j = i + 1
-            while j < n and temperatures[j] <= temperatures[i]:
-                if res[j] == 0:
-                    j = n
-                    break
-                j += res[j]
-            if j < n:
-                res[i] = j - i
-        return res
+        stack = []
+        n=len(temperatures)
+        out = [0]*n
+        if n == 1:
+            return [0]
+        for t in range(n):
+            temp = temperatures[t]
+            if not stack:
+                stack.append(t)
+                continue
+            if temp<temperatures[stack[-1]]:
+                stack.append(t)
+                continue
+            while stack and temp > temperatures[stack[-1]]:
+                out[stack[-1]] = t - stack[-1]
+                stack.pop()
+            stack.append(t)
+        return out
+            
