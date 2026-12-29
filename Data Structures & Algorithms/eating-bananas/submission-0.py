@@ -1,16 +1,17 @@
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        l = 1
-        r = max(piles)
-        minK = max(piles)
-        while l <= r:
-            m = (l+r)//2
-            time = 0
-            for i in piles:
-                time += math.ceil(i/m)
-            if time > h:
-                l = m+1
+        right = max(piles)
+        left = 1
+        res = float("inf")
+        while left <= right:
+            mid = left+(right-left)//2
+            req = 0
+            for pile in piles:
+                req += math.ceil(pile/mid)
+            if req>h:
+                left = mid + 1
             else:
-                r = m-1
-                minK = min(m,minK)
-        return minK     
+                res = min(mid,res)
+                right = mid - 1
+        return res
+
